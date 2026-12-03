@@ -14,6 +14,13 @@ The release checklist is in CONTRIBUTING.md.
   (complete it with `grok completions zsh`).
 - `tools/check-drift.zsh` locates the version directory through
   `cursor-agent` instead of `agent`.
+- Runtime-value hints (`--model`, MCP identifiers, marketplaces, teams,
+  persist sessions) now say `run cursor-agent ...` instead of `run agent ...`,
+  which starts Grok Build on upgraded machines. The root command group
+  heading reads `cursor-agent commands`.
+- README troubleshooting: after upgrading from `#compdef agent cursor-agent`,
+  remove `~/.zcompdump*` and restart the shell so `agent` is no longer bound
+  to this script.
 
 ### Known limitations
 

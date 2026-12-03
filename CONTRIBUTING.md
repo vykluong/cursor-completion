@@ -16,7 +16,7 @@
 ## Design policy
 
 - **Fully static.** The script never runs `cursor-agent`, reads no local state (no `.cursor/mcp.json`, chat stores, or config), uses no `eval`, and forks no subprocesses. Completion stays fast and has no side effects.
-- **Runtime-only values get a hint, not candidates.** Models, teams, MCP identifiers, chat IDs, workspaces, persist sessions, and marketplaces depend on the account and machine, so the script shows a descriptive message instead (for `--model`, it points at `agent --list-models`).
+- **Runtime-only values get a hint, not candidates.** Models, teams, MCP identifiers, chat IDs, workspaces, persist sessions, and marketplaces depend on the account and machine, so the script shows a descriptive message instead (for `--model`, it points at `cursor-agent --list-models`).
 - **Secrets complete nothing.** `--api-key`, `--auth-token`, `--local-agent-api-key`, and `bedrock configure --access-key`/`--secret-key` offer no candidates.
 - **Leaf contexts complete leaf options only.** The CLI also accepts root options after a subcommand, but offering every root flag under `agent mcp list` is noise. Before a subcommand, and after a first word that is not a command (a prompt), root options stay available.
 - **Space-separated values only.** Values complete as `--mode plan`, not `--mode=plan`, matching the CLI's own usage hints. Do not declare the `--opt=value` form.

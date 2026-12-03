@@ -55,7 +55,7 @@ plan
 `cursor-agent --model <TAB>` shows a hint instead of candidates, since models depend on your account:
 
 ```
-model name (run agent --list-models to see them)
+model name (run cursor-agent --list-models to see them)
 ```
 
 ## Troubleshooting
@@ -68,6 +68,13 @@ exec zsh
 ```
 
 Completion binds to `cursor-agent` by command name, so a shell function of the same name does not break it. An `agent` shell function or binary is not completed by this script.
+
+If you upgraded from a version whose header was `#compdef agent cursor-agent`, the completion cache still binds `agent` to this script, so Grok Build's `agent` gets Cursor's completions. Remove the cache and restart the shell:
+
+```bash
+rm -f ~/.zcompdump*
+exec zsh
+```
 
 ## Contributing
 

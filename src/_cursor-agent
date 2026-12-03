@@ -58,7 +58,7 @@ _cursor_agent() {
     '*'{-H,--header}"[Add custom header to agent requests (format: 'Name: Value')]:header:"
     '--list-models[List available models and exit]'
     '(--mode --plan)--mode[Start in the given execution mode]:mode:(plan ask)'
-    '--model[Model to use]:model name (run agent --list-models to see them):'
+    '--model[Model to use]:model name (run cursor-agent --list-models to see them):'
     '--output-format[Output format (only works with --print)]:format:(text json stream-json)'
     '(--mode --plan)--plan[Start in plan mode (shorthand for --mode=plan)]'
     '*--plugin-dir[Load a local plugin directory]:directory:_directories'
@@ -302,7 +302,7 @@ _cursor_agent_commands() {
     'env:Manage cloud-agent environments (list, get, deploy, delete)'
   )
   _cursor_agent_describe_groups \
-    commands 'agent commands' commands \
+    commands 'cursor-agent commands' commands \
     hidden-commands 'hidden commands' hidden_commands \
     gated-commands 'gated commands' gated_commands
 }
@@ -353,13 +353,13 @@ _cursor_agent_mcp_commands() {
 _cursor_agent_mcp_disable() {
   _arguments \
     '(-h --help)'{-h,--help}'[Display help for command]' \
-    '1:MCP server identifier (run agent mcp list to see them):'
+    '1:MCP server identifier (run cursor-agent mcp list to see them):'
 }
 
 _cursor_agent_mcp_enable() {
   _arguments \
     '(-h --help)'{-h,--help}'[Display help for command]' \
-    '1:MCP server identifier (run agent mcp list to see them):'
+    '1:MCP server identifier (run cursor-agent mcp list to see them):'
 }
 
 _cursor_agent_mcp_list() {
@@ -370,13 +370,13 @@ _cursor_agent_mcp_list() {
 _cursor_agent_mcp_list_tools() {
   _arguments \
     '(-h --help)'{-h,--help}'[Display help for command]' \
-    '1:MCP server identifier (run agent mcp list to see them):'
+    '1:MCP server identifier (run cursor-agent mcp list to see them):'
 }
 
 _cursor_agent_mcp_login() {
   _arguments \
     '(-h --help)'{-h,--help}'[Display help for command]' \
-    '1:MCP server identifier (run agent mcp list to see them):'
+    '1:MCP server identifier (run cursor-agent mcp list to see them):'
 }
 
 # ---------------------------------------------------------------------------
@@ -456,13 +456,13 @@ _cursor_agent_plugin_marketplace_list() {
 _cursor_agent_plugin_marketplace_remove() {
   _arguments \
     '(-h --help)'{-h,--help}'[Display help for command]' \
-    '1:marketplace name or git URL (run agent plugin marketplace list to see them):'
+    '1:marketplace name or git URL (run cursor-agent plugin marketplace list to see them):'
 }
 
 _cursor_agent_plugin_marketplace_update() {
   _arguments \
     '(-h --help)'{-h,--help}'[Display help for command]' \
-    '1:marketplace name or git URL (run agent plugin marketplace list to see them):'
+    '1:marketplace name or git URL (run cursor-agent plugin marketplace list to see them):'
 }
 
 # ---------------------------------------------------------------------------
@@ -515,7 +515,7 @@ _cursor_agent_team_switch() {
   _arguments \
     '--format[Output format]:format:(text json)' \
     '(-h --help)'{-h,--help}'[Display help for command]' \
-    '1::team ID or name (run agent team list to see them):'
+    '1::team ID or name (run cursor-agent team list to see them):'
 }
 
 # ---------------------------------------------------------------------------
@@ -817,7 +817,7 @@ _cursor_agent_persist_commands() {
 # name after attach/stop, and as a usage error after list.
 _cursor_agent_persist_attach() {
   _arguments \
-    '1:persistent session name (run agent persist list to see them):'
+    '1:persistent session name (run cursor-agent persist list to see them):'
 }
 
 # The snapshot lists commander's builtin help here; completes the persist
@@ -833,7 +833,7 @@ _cursor_agent_persist_list() {
 
 _cursor_agent_persist_stop() {
   _arguments \
-    '1:persistent session name (run agent persist list to see them):'
+    '1:persistent session name (run cursor-agent persist list to see them):'
 }
 
 # ---------------------------------------------------------------------------
