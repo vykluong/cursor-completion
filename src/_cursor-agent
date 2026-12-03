@@ -1,6 +1,7 @@
-#compdef agent cursor-agent
+#compdef cursor-agent
 
-# ZSH completion script for the Cursor CLI (agent / cursor-agent)
+# ZSH completion script for the Cursor CLI (cursor-agent). `agent` is not
+# claimed here: the Grok Build TUI can own that name (see its `_grok`).
 # Target: Cursor CLI 2026.10.16-e3cb207
 # Command/option tables written from the generated snapshot
 # tools/cli-surface.txt (mined from the bundle and probed against the

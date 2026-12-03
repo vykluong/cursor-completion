@@ -175,16 +175,18 @@ path_function() {
 # Locate the version directory
 # ---------------------------------------------------------------------------
 
-# Sets VERSION_DIR and VERSION. `agent` (and `cursor-agent`) in ~/.local/bin
-# are symlinks to <version-dir>/cursor-agent, so the resolved path's directory
-# is the version directory and its name is the version. `whence -p` skips the
-# `agent` shell function that `install-shell-integration` defines.
+# Sets VERSION_DIR and VERSION. `cursor-agent` in ~/.local/bin is a symlink
+# to <version-dir>/cursor-agent, so the resolved path's directory is the
+# version directory and its name is the version. Only `cursor-agent` is looked
+# up: on machines that moved to Grok Build, `agent` is the Grok Build TUI and
+# no longer points into a Cursor CLI version directory. `whence -p` skips any
+# shell function of the same name.
 locate_version_dir() {
   local dir bin
   if [[ -n $OPT_VERSION_DIR ]]; then
     dir=${OPT_VERSION_DIR:A}
   else
-    bin=$(whence -p agent) || die "no 'agent' on PATH (or pass --version-dir <path>)"
+    bin=$(whence -p cursor-agent) || die "no 'cursor-agent' on PATH (or pass --version-dir <path>)"
     dir=${bin:A:h}
   fi
   [[ -d $dir ]] || die "version directory $dir does not exist"
