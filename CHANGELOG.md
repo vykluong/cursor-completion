@@ -5,6 +5,23 @@ in this file, one section per `cli-<version>` tag.
 
 The release checklist is in CONTRIBUTING.md.
 
+## [Unreleased]
+
+### Changed
+
+- `src/_cursor-agent` now declares `#compdef cursor-agent` and no longer
+  claims `agent`, which the Grok Build TUI owns on machines that moved to it
+  (complete it with `grok completions zsh`).
+- `tools/check-drift.zsh` locates the version directory through
+  `cursor-agent` instead of `agent`.
+
+### Known limitations
+
+- `tools/check-drift.zsh --static` does not yet mine Cursor CLI 2026.11.22
+  (root program wrapped via `./src/root-program.ts`, `worker` tree in
+  `./src/commands/worker-cli.ts`); the new `update --channel` option is not
+  covered.
+
 ## [cli-2026.10.16-e3cb207] - 2026-10-16
 
 Verified against Cursor CLI 2026.10.16-e3cb207.

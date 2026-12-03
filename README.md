@@ -2,9 +2,13 @@
 
 [![CI](https://github.com/vykluong/cursor-completion/actions/workflows/ci.yml/badge.svg)](https://github.com/vykluong/cursor-completion/actions/workflows/ci.yml)
 
-A [static](CONTRIBUTING.md#design-policy) Zsh completion script for the [Cursor CLI](https://cursor.com/docs/cli), covering both of its command names, `agent` and `cursor-agent`. It completes every visible and hidden command and option, with a few [deliberate exceptions](CONTRIBUTING.md#design-policy), plus the [feature-gated](CONTRIBUTING.md#scope-the-four-surface-tiers) `automations`, `cloud`, and `env` trees.
+A [static](CONTRIBUTING.md#design-policy) Zsh completion script for the [Cursor CLI](https://cursor.com/docs/cli), for the `cursor-agent` command. It completes every visible and hidden command and option, with a few [deliberate exceptions](CONTRIBUTING.md#design-policy), plus the [feature-gated](CONTRIBUTING.md#scope-the-four-surface-tiers) `automations`, `cloud`, and `env` trees.
 
 Generated against Cursor CLI 2026.10.16-e3cb207.
+
+> **`cursor-agent` only.** The script no longer claims `agent`. On machines where `agent` is the Grok Build TUI, use Grok's own completion instead: run `grok completions zsh` and save the output as `_grok` in a directory on `fpath`. To cover both names, set its first line to `#compdef grok agent` and its final `compdef` line to `compdef _grok grok agent`.
+>
+> **Known limitation:** `tools/check-drift.zsh --static` does not yet mine Cursor CLI 2026.11.22. That build wraps the root program via `./src/root-program.ts` and moves the `worker` tree to `./src/commands/worker-cli.ts`, and the new `update --channel` option is not covered.
 
 ## Install
 
@@ -31,9 +35,9 @@ You can also clone the repository and copy `src/_cursor-agent` into either locat
 
 ## Try it
 
-`agent <TAB>` (with a trailing space) lists every top-level command, and `cursor-agent <TAB>` behaves the same.
+`cursor-agent <TAB>` (with a trailing space) lists every top-level command.
 
-`agent mcp l<TAB>` narrows the list to what is valid there:
+`cursor-agent mcp l<TAB>` narrows the list to what is valid there:
 
 ```
 list
@@ -41,14 +45,14 @@ list-tools
 login
 ```
 
-`agent --mode <TAB>` completes the enum values:
+`cursor-agent --mode <TAB>` completes the enum values:
 
 ```
 ask
 plan
 ```
 
-`agent --model <TAB>` shows a hint instead of candidates, since models depend on your account:
+`cursor-agent --model <TAB>` shows a hint instead of candidates, since models depend on your account:
 
 ```
 model name (run agent --list-models to see them)
@@ -56,14 +60,14 @@ model name (run agent --list-models to see them)
 
 ## Troubleshooting
 
-If `agent <TAB>` completes nothing after installing, the cause is usually a stale completion cache:
+If `cursor-agent <TAB>` completes nothing after installing, the cause is usually a stale completion cache:
 
 ```bash
 rm -f ~/.zcompdump*
 exec zsh
 ```
 
-Completion keeps working after the CLI's `install-shell-integration` defines an `agent` shell function, because `compdef` binds by command name.
+Completion binds to `cursor-agent` by command name, so a shell function of the same name does not break it. An `agent` shell function or binary is not completed by this script.
 
 ## Contributing
 
